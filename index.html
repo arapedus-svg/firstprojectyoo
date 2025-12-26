@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портфолио — ИИ + Minecraft</title>
+  <style>
+    :root {
+      --bg: #fdfbff;
+      --text: #1e1b4b;
+      --accent: #8b5cf6;
+      --card1: linear-gradient(135deg, #f5f3ff, #ede9fe);
+      --card2: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      --card3: linear-gradient(135deg, #fff7ed, #ffedd5);
+      --card4: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      --radius: 20px;
+      --shadow: 0 12px 30px -10px rgba(139, 92, 246, 0.12);
+      --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      text-align: center;
+      margin-bottom: 4rem;
+      padding: 1.5rem 0;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 1.5rem;
+      background: #ede9fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #8b5cf6;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(90deg, #7c3aed, #ec4899);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #4c1d95;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    /* ===== PROJECTS GRID ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2.3rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px -12px rgba(139, 92, 246, 0.2);
+    }
+
+    .project-card:nth-child(1),
+    .project-card:nth-child(2),
+    .project-card:nth-child(3) { background: var(--card1); }
+    .project-card:nth-child(4) { background: var(--card2); }
+    .project-card:nth-child(5) { background: var(--card3); }
+
+    .media-container {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(245, 243, 255, 0.6);
+      position: relative;
+    }
+
+    .media-container img,
+    .media-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-content {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-content h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    .project-content p {
+      color: #5b21b6;
+      margin-bottom: 1.2rem;
+      opacity: 0.9;
+      flex-grow: 1;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 0.6rem 1.3rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      background: #7c3aed;
+      transform: scale(1.05);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      margin-top: 4.5rem;
+      padding: 2rem 0;
+      color: #7e22ce;
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      body { padding: 1.25rem; }
+      h1 { font-size: 2.1rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .avatar { width: 110px; height: 110px; font-size: 3rem; }
+      .media-container { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar">👤</div>
+      <h1>Айрапет Айрапетян</h1>
+      <p class="subtitle">Выпускник курсов по искусственному интеллекту.</p>
+    </header>
+
+    <main>
+      <div class="projects-grid">
+        <!-- Фото 1 -->
+        <div class="project-card">
+          <div class="media-container">
+            <img src="1761311676 (1).png" alt="Minecraft: Редстоун-автоматизация">
+          </div>
+          <div class="project-content">
+            <h2>Медведь с пистолетом</h2>
+            <p>Стиль: Майнкрафт</p>
+            <div class="btn-group">
+              <a href="1761311676 (1).png" class="btn" target="_blank">Открыть</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Фото 2 -->
+        <div class="project-card">
+          <div class="media-container">
+            <img src="1765544560 (1).png" alt="Minecraft: Подводная база">
+          </div>
+          <div class="project-content">
+            <h2>Три фотографии</h2>
+            <p>Первые две: Стив на фоне гор и Стив на фоне Бурдж-Халифа, третья - медведь в костюме на фоне Москва-Сити</p>
+            <div class="btn-group">
+              <a href="1765544560 (1).png" class="btn" target="_blank">Открыть</a>
+            </div>
+          </div>
+        </div>
+
+        
+
+        
+
+        <!-- Презентация -->
+        <div class="project-card">
+          <div class="media-container">
+            <div style="font-size: 4rem; color: #f59e0b;">📊</div>
+          </div>
+          <div class="project-content">
+            <h2>Презентация: Спорт - не только про мышцы, но и про всю жизнь/h2>
+            <p>.</p>
+            <div class="btn-group">
+              <a href="Arhimed-Genij-Drevnego-Mira.pdf" class="btn" target="_blank">Открыть PDF</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2025 Максим Волков — Выпускник курсов по искусственному интеллекту</p>
+      <p>Все файлы хранятся локально: фото, видео и презентация — в папках проекта.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Плавная анимация при загрузке (опционально)
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, 200 * index);
+      });
+    });
+  </script>
+</body>
+</html>
